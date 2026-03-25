@@ -1,0 +1,411 @@
+* { 
+  box-sizing: border-box; 
+}
+html, body { 
+  height: 100%; 
+}
+body{
+  margin: 0;
+  font-family: 'Montserrat', sans-serif;
+  background: #3f5c50;
+  color: #fff;
+}
+a{
+  text-decoration: none; 
+  color: inherit; 
+}
+img{ 
+  display:block; 
+  max-width: 100%;
+}
+.container{
+  width: 1100px;
+  max-width: 92%;
+  margin: 0 auto;
+}
+
+.hero{
+  position: relative;
+  min-height: 520px;
+  padding-bottom: 40px;
+  background: url("../img/hero.jpg") center/cover no-repeat;
+  overflow: hidden;
+}
+.hero::before{
+  content:"";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,.55);
+}
+.hero .container{
+  position: relative;
+  z-index: 1;
+}
+.header-top{
+  display: flex;
+  justify-content:space-between;
+  padding-top: 18px;
+}
+.logo{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap: 2px;
+}
+.logo-title{
+  margin: 0;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1;
+  position: relative;
+  padding-top: 25px;
+}
+.logo-title::before{
+  content:"";
+  position:absolute;
+  top: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 48px; 
+  height: 26px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 32'%3E%3Cpath d='M10 24V10c7-5 15-5 22 0l0 14c-7-5-15-5-22 0Z' fill='none' stroke='%23fff' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M54 24V10c-7-5-15-5-22 0l0 14c7-5 15-5 22 0Z' fill='none' stroke='%23fff' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M32 10v14' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+.logo-subtitle{
+  margin: 0;
+  font-size: 13px;
+  opacity: .85;
+}
+
+.nav-list{
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  gap: 18px;
+}
+.nav-list li{
+  position: relative;
+}
+.nav-list a{
+  display: block;
+  font-size: 15px;
+  opacity: .9;
+  padding: 8px 12px;
+  border-radius: 8px;
+  transition: 0.2s;
+}
+.nav-list a:hover{
+  opacity: 1;
+  text-decoration: none;
+  background: rgba(255, 255, 255, .10);
+}
+.nav-list .has-submenu:hover > a{
+  background: rgba(255, 255, 255, 0.10);
+  opacity: 1;
+}
+
+/* Друга анімація */
+.submenu{
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 185px;
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+  background: rgba(63, 92, 80, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .30);
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+}
+.has-submenu:hover > .submenu{
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+/* Кінець другої анімації */
+
+.submenu li{
+  position: relative;
+}
+.submenu a{
+  color: #ffffff;
+  padding: 10px 14px;
+  font-size: 14px;
+  border-radius: 10px;
+  background: transparent;
+  opacity: 1;
+  transition: 0.2s;
+}
+.submenu a:hover{
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+.submenu .has-submenu:hover > a{
+  background: rgba(255, 255, 255, 0.12);
+}
+.submenu-right{
+  top: 0;
+  left: 100%;
+  margin-left: 0;
+  min-width: 165px;
+}
+.hero-content{
+  text-align:center;
+  max-width: 780px;
+  margin: 80px auto 0;
+}
+
+/* Перша анімація */
+.hero-title{
+  margin: 0;
+  font-size: 44px;
+  font-weight: 700;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: titleAppear 1s ease forwards;
+}
+.hero-text{
+  margin: 14px auto 0;
+  font-size: 15px;
+  line-height: 1.6;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: textAppear 0.8s ease forwards;
+  animation-delay: 0.6s;
+}
+.hero-text::after{
+  content:"";
+  display:block;
+  width: 190px;
+  height: 2px;
+  margin: 18px auto 0;
+  background: #3f5c50;
+  transform: scaleX(0);
+  transform-origin: center;
+  animation: lineGrow 1s ease forwards;
+  animation-delay: 1s;
+}
+.hero-buttons{
+  margin-top: 16px;
+  display:flex;
+  justify-content:center;
+  gap: 18px;
+}
+.hero-buttons .btn{
+  opacity: 0;
+  transform: translateY(40px);
+  animation: buttonsAppear 0.9s ease-out forwards;
+  animation-delay: 1.2s;
+}
+.hero-buttons .btn-secondary{
+  animation-delay: 1.4s;
+}
+
+@keyframes titleAppear{
+  0%{
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100%{
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes textAppear{
+  from{
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to{
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes lineGrow{
+  from{
+    transform: scaleX(0);
+  }
+  to{
+    transform: scaleX(1);
+  }
+}
+
+@keyframes buttonsAppear{
+  0%{
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  100%{
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* Кінець першої анімації */
+
+.btn{
+  padding: 10px 26px;
+  border-radius: 8px;
+  font-size: 14px; 
+}
+.btn-primary{
+  background: #3f5c50;
+  border: 1px solid #3f5c50;
+}
+.btn-primary:hover{
+  background: #365146;
+  border-color: #2f463d;
+}
+.btn-secondary{
+  border: 1px solid rgba(255,255,255,.45);
+}
+.btn-secondary:hover{
+  background: rgba(255,255,255,.08);
+}
+
+.books{
+  padding: 24px 0 40px;
+}
+.books-header{
+  text-align: center;
+}
+.section-title{
+  margin: 6px;
+  font-size: 28px;
+  font-weight: 700;
+}
+.section-description{
+  margin: 8px;
+  max-width: 860px;
+  margin-left: auto;
+  margin-right: auto;
+  font-size: 13px;
+  line-height: 1.6;
+  opacity: .95;
+}
+.section-stats{
+  margin: 16px;
+  font-size: 11px;
+  opacity: .9;
+}
+
+.filters{
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.filters-label{
+  font-size: 13px;
+  opacity: .95;
+  margin-right: 6px;
+}
+.filter-btn{
+  cursor: pointer;
+  border: 1px solid rgba(255,255,255,.22);
+  background: rgba(255,255,255,.12);
+  color: #fff;
+  font-size: 13px;
+  padding: 8px 18px;
+  border-radius: 10px;
+}
+.filter-btn:hover{
+  background: rgba(255,255,255,.18);
+}
+.filter-btn.active{
+  background: rgba(255,255,255,.18);
+  border-color: rgba(255,255,255,.28);
+}
+
+.books-grid{
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+/* Третя анімація */
+.book-card{
+  background: rgba(255,255,255,0.03);
+  border-radius: 14px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  transition: 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+.book-card:hover{
+  transform: translateY(-4px);
+  background: rgba(255,255,255,0.05);
+}
+.book-card img{
+  margin-bottom: 12px;
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+  transition: transform 0.3s ease;
+}
+.book-card:hover img{
+  transform: scale(1.1);
+}
+.book-card::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.0);
+  transition: background 0.3s ease;
+  z-index: 1;
+}
+.book-card:hover::before{
+  background: rgba(0,0,0,0.35);
+}
+.book-card > *{
+  position: relative;
+  z-index: 2;
+}
+/* Кінець третьої анімації */
+
+.book-title{
+  margin-left: 5px;
+  font-size: 15px;
+  font-weight: 700;
+}
+.book-author{
+  margin: 5px;
+  font-size: 12px;
+  opacity: .8;
+}
+.book-rating{
+  margin: 5px;
+  font-size: 12px;
+  color: #ffd35a;
+  font-weight: 700;
+}
+.book-rating::before{
+  content: "★ ";
+}
+.details-btn{
+  margin-top: auto;
+  margin-left: auto;
+  padding: 7px 14px;
+  font-size: 11px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.16);
+}
+.details-btn:hover{
+  background: rgba(255,255,255,0.14);
+}
+
+
+
